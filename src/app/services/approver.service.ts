@@ -6,25 +6,22 @@ import { firstValueFrom, Observable } from 'rxjs';
   providedIn: 'root',
 })
 export class ApproverService {
-
-  
   // ✅ Store IP in one variable
-  private API_IP = 'https://mahakaal.inxeoz.com';
+  private API_IP = 'http://127.0.0.1:8005';
 
   // ✅ Base URL auto-built using IP
-  private baseUrl =
-    `${this.API_IP}/api/method/mahakaal.darshan_booking.doctype.darshan_approver_profile.darshan_approver_profile.`;
+  private baseUrl = `${this.API_IP}/api/method/custom_booking.custom_booking.doctype.approver.approver.approver_login`;
 
-  constructor(private http: HttpClient) { }
+  constructor(private http: HttpClient) {}
 
   // ✅ Helper: Always attach Authorization header
   private getAuthHeaders() {
     return {
       headers: {
-        "Authorization": sessionStorage.getItem("authToken") || ""
-      }
+        Authorization: sessionStorage.getItem('authToken') || '',
+      },
     };
-  } 
+  }
 
   // ✅ LOGIN
   async loginVerify(phone: string, pwd: string): Promise<any> {
@@ -56,7 +53,7 @@ export class ApproverService {
       this.baseUrl + 'get_appointment_list',
       {
         limitStart,
-        pageLength
+        pageLength,
       },
       this.getAuthHeaders()
     );
@@ -112,25 +109,24 @@ export class ApproverService {
         )
       );
     } catch (error) {
-      console.error("Token login failed", error);
+      console.error('Token login failed', error);
       return null;
     }
   }
-// ✅ REGISTER APPROVER
-async registerApprover(phone: number): Promise<any> {
-  try {
-    return await firstValueFrom(
-      this.http.post(
-        `${this.API_IP}/api/method/mahakaal.darshan_booking.doctype.darshan_approver_profile.darshan_approver_profile.create_approver`,
-        { phone },
-        this.getAuthHeaders()
-      )
-    );
-  } catch (error) {
-    console.error("Registration failed:", error);
-    return null;
+  // ✅ REGISTER APPROVER
+  async registerApprover(phone: string): Promise<any> {
+    try {
+      return await firstValueFrom(
+        this.http.post(
+          `${this.API_IP}/api/method/custom_booking.custom_booking.doctype.approver.approver.approver_login`,
+
+          { phone },
+          this.getAuthHeaders()
+        )
+      );
+    } catch (error) {
+      console.error('Registration failed:', error);
+      return null;
+    }
   }
-}
-
-
 }

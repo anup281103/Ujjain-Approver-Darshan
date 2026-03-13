@@ -6,6 +6,7 @@ import { HomepageComponent } from './homepage/homepage.component';
 import { ViewApproverProfileComponent } from './view-approver-profile/view-approver-profile.component';
 import { UpdateApproverProfileComponent } from './update-approver-profile/update-approver-profile.component';
 import { RegistrationComponent } from './registration/registration.component';
+import { InventoryComponent } from './inventory/inventory.component';
 
 export const routes: Routes = [
   // ✅ Default route → homepage
@@ -15,13 +16,22 @@ export const routes: Routes = [
   { path: 'homepage', component: HomepageComponent },
   { path: 'login', component: LoginComponent },
   { path: 'registration', component: RegistrationComponent },
+  { path: 'inventory', component: InventoryComponent },
 
   // ✅ Protected routes
   { path: 'dashboard', component: DashboardComponent },
   // { path: 'dashboard', component: DashboardComponent, canActivate: [AuthGuard] },
-  { path: 'profile', component: ViewApproverProfileComponent, canActivate: [AuthGuard] },
-  { path: 'updateprofile', component: UpdateApproverProfileComponent, canActivate: [AuthGuard] },
+  {
+    path: 'profile',
+    component: ViewApproverProfileComponent,
+    canActivate: [AuthGuard],
+  },
+  {
+    path: 'updateprofile',
+    component: UpdateApproverProfileComponent,
+    canActivate: [AuthGuard],
+  },
 
   // ✅ Wildcard → homepage
-  { path: '**', redirectTo: 'homepage' }
+  { path: '**', redirectTo: 'homepage' },
 ];
